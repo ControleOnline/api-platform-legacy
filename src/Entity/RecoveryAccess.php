@@ -26,7 +26,6 @@ final class RecoveryAccess
      *    min        = 6,
      *    minMessage = "Your password name must be at least {{ limit }} characters long",
      * )
-     * @Assert\NotCompromisedPassword
      */
     public $password;
     /**

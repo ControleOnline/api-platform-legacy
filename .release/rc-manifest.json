@@ -1,15 +1,15 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "rc": 1,
-  "branch": "rc/1.0.3-rc.1",
-  "baseMaster": "c2aeeabf040d80db3f4eef71570deb449604264c",
-  "baseTag": "v1.0.2",
+  "branch": "rc/1.0.4-rc.1",
+  "baseMaster": "48867d1f1c4fbb010f3040bbf2bff163cea4787c",
+  "baseTag": "v1.0.3",
   "tasks": [
-    14
+    18
   ],
   "taskRepository": "ControleOnline/api-platform-legacy",
   "frozen": true,
   "repositories": {
-    "ControleOnline/api-platform-legacy": "117ce45cc70c4207e15f7c07c22c55c66d37f3a7"
+    "ControleOnline/api-platform-legacy": "654e79c92890ff1952eb2f814d562c1c016e5894"
   }
 }
