@@ -440,13 +440,22 @@ class QuoteRepository
       $this->em->persist($email);
       $this->em->flush($email);
 
-      $phone = new Phone();
-      $phone->setPeople($people);
-      $phone->setDdd(substr($data['phone'], 0, 2));
-      $phone->setPhone(substr($data['phone'], 2));
+      $digits = preg_replace('/\D/', '', (string) ($data['phone'] ?? ''));
+      if (strlen($digits) > 2) {
+        $ddd    = substr($digits, 0, 2);
+        $number = substr($digits, 2);
+        // Reuse the phone when it already exists instead of creating a duplicate.
+        $phone  = $this->em->getRepository(Phone::class)->findOneBy(['ddd' => $ddd, 'phone' => $number]);
+        if ($phone === null) {
+          $phone = new Phone();
+          $phone->setPeople($people);
+          $phone->setDdd($ddd);
+          $phone->setPhone($number);
 
-      $this->em->persist($phone);
-      $this->em->flush($phone);
+          $this->em->persist($phone);
+          $this->em->flush($phone);
+        }
+      }
 
       return $people;
     } catch (\Exception $e) {
